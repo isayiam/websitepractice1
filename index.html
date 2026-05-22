@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KAU WOOBOO — ANNUAL PERFORMANCE 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --white: #f0ece4;
+    --border: #2a2a2a;
+    --border2: #3a3a3a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    border-bottom: 2px solid var(--border2);
+    overflow: hidden;
+  }
+  .hero-top {
+    padding: 2.4rem 1.2rem 0;
+  }
+  .kau-tag {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .kau-tag::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: var(--white);
+  }
+  .hero-title-block {
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.1s forwards;
+  }
+  .hero-bracket {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: var(--white);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.4rem;
+  }
+  .hero-eng {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.2rem;
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 0.15rem;
+  }
+  .hero-kor {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .hero-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border2);
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.25s forwards;
+  }
+  .info-cell {
+    padding: 1rem;
+    border-right: 1px solid var(--border2);
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-cell-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .info-cell-val {
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--white);
+  }
+  .info-cell-sub {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    color: var(--white);
+    margin-top: 0.2rem;
+    line-height: 1.5;
+  }
+
+  /* SETLIST */
+  .setlist-wrap { padding: 0 0 5rem; }
+
+  /* PART DIVIDER */
+  .part-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--border2);
+    background: #0d0d0d;
+  }
+  .part-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 1.0rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .part-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+  }
+  .part-count {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  /* SONG ITEMS */
+  .song-item {
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .song-item.visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .song-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 1.2rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .song-num {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--white);
+    width: 1.5rem;
+    flex-shrink: 0;
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+  .song-main { flex: 1; min-width: 0; }
+  .song-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+  }
+  .song-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+    letter-spacing: -0.01em;
+  }
+  .song-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .song-artist {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.72rem;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+  }
+  .song-runtime {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--white);
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .song-arrow {
+    font-size: 0.95rem;
+    color: var(--white);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .song-item.open .song-arrow { transform: rotate(180deg); }
+
+  .song-detail { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .song-item.open .song-detail { max-height: 700px; }
+
+  .detail-inner {
+    padding: 0 1.2rem 1.2rem;
+    border-top: 1px solid var(--border);
+    background: #0f0f0f;
+  }
+  .detail-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    padding: 0.75rem 0 0.5rem;
+  }
+
+  .session-list { display: flex; flex-direction: column; gap: 0.3rem; }
+  .sess-row { display: flex; align-items: center; gap: 0.6rem; }
+  .sess-role {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    width: 2.2rem;
+    text-align: center;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+    color: var(--white);
+  }
+  .sess-name {
+    font-size: 0.78rem;
+    color: var(--white);
+  }
+
+  /* MUSIC LINKS */
+  .music-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .music-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 2px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 0.68rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+    border: 1px solid;
+  }
+  .music-btn.youtube { border-color: #e05555; color: #e05555; background: rgba(224,85,85,0.05); }
+  .music-btn.youtube:hover { background: rgba(224,85,85,0.12); }
+  .music-btn.spotify { border-color: #1ed760; color: #1ed760; background: rgba(30,215,96,0.05); }
+  .music-btn.spotify:hover { background: rgba(30,215,96,0.12); }
+  .music-btn.apple { border-color: #c97878; color: #c97878; background: rgba(201,120,120,0.05); }
+  .music-btn.apple:hover { background: rgba(201,120,120,0.12); }
+
+  /* LYRICS BUTTON */
+  .lyric-btn {
+    flex-shrink: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    padding: 0.12rem 0.38rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .lyric-btn.has-lyrics { border-color: var(--white); }
+
+  /* LYRICS MODAL */
+  .lyrics-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .lyrics-overlay.open {
+    display: flex;
+    animation: overlayIn 0.25s ease;
+  }
+  .lyrics-sheet {
+    background: #111;
+    border: 1px solid var(--border2);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: sheetUp 0.28s cubic-bezier(0.22,1,0.36,1);
+  }
+  .lyrics-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.1rem 1.2rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .lyrics-header-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .lyrics-header-artist {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .lyrics-close {
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    transition: border-color 0.15s;
+  }
+  .lyrics-close:hover { border-color: var(--white); }
+  .lyrics-body {
+    overflow-y: auto;
+    padding: 1.2rem;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lyrics-text {
+    font-size: 0.88rem;
+    line-height: 2.1;
+    color: var(--white);
+    white-space: pre-wrap;
+    word-break: keep-all;
+  }
+  .lyrics-empty {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+    padding: 1rem 0;
+  }
+
+  footer {
+    padding: 2rem 1.2rem 3rem;
+    border-top: 1px solid var(--border2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .footer-small {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes overlayIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes sheetUp {
+    from { transform: translateY(60px); opacity:0; }
+    to   { transform: translateY(0);    opacity:1; }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-top">
+    <div class="kau-tag">KAU GROUP SOUND · SINCE 1988</div>
+    <div class="hero-title-block">
+      <div class="hero-bracket">[ ANNUAL PERFORMANCE ]</div>
+      <div class="hero-eng">KAU<br>WOOBOO</div>
+      <div class="hero-kor">우리부모 정기공연</div>
+    </div>
+  </div>
+
+  <div class="hero-info-grid">
+    <div class="info-cell">
+      <div class="info-cell-label">TIME.</div>
+      <div class="info-cell-val">2026. 5. 15<br>FRI 18:00</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">LOCATION.</div>
+      <div class="info-cell-val">신촌 몽향</div>
+      <div class="info-cell-sub">서울 서대문구<br>연세로 5다길 10 지층</div>
+    </div>
+  </div>
+</section>
+
+<div class="setlist-wrap">
+  <div id="songsList"></div>
+</div>
+
+<div class="lyrics-overlay" id="lyricsOverlay" onclick="closeLyrics(event)">
+  <div class="lyrics-sheet">
+    <div class="lyrics-header">
+      <div class="lyrics-header-info">
+        <div class="lyrics-header-title" id="lyricsTitleEl"></div>
+        <div class="lyrics-header-artist" id="lyricsArtistEl"></div>
+      </div>
+      <button class="lyrics-close" onclick="closeLyrics()">✕ 닫기</button>
+    </div>
+    <div class="lyrics-body">
+      <div class="lyrics-text" id="lyricsTextEl"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-big">WOOBOO 2026</div>
+  <div class="footer-small">KAU ANNUAL PERFORMANCE</div>
+</footer>
+
+<script>
+const songs = [
+  // — 1부 —
+  {title:"금붕어",artist:"한로로",runtime:"3:32",part:1,lyrics:`날 부쉈다 믿었었는데
+또 갇혀버렸네
+깨진 유리 조각 떠다니는 이곳은 나의 집
+긴 꿈을 꿨어요
+두 손 너머의 하늘을 쥐고서
+수평선을 뒤집는 그런 꿈
+울어야만 하네요
+범람하는 나를 막고 싶지 않아서
+한 걸음 한 방울
+파란 하늘보다 두려웠던
+거품 문 바다 위에서
+미끄러운 춤을 춰 허공에 소리쳐
+피 묻은 낚싯바늘 웃어넘길게 이제
+먹먹한 울음소리
+이젠 내 건지도 모르겠지만
+난 가야겠어 난 가야 했어
+선명한 곳으로
+긴 꿈을 꿨어요
+두 손 너머의 하늘을 쥐고서
+수평선을 뒤집는 그런 꿈
+모두를 사랑했지만
+돌아서는 나를 두고 싶지 않아서
+한 걸음 한 방울
+파란 하늘보다 두려웠던
+거품 문 바다 위에서
+미끄러운 춤을 춰 허공에 소리쳐
+피 묻은 낚싯바늘 웃어넘길게
+파란 하늘보다 두려웠던
+거품 문 바다 위에서
+미끄러운 춤을 춰 허공에 소리쳐
+피 묻은 낚싯바늘 웃어넘길게 이제`,sessions:[{r:"V",n:"국지예"},{r:"G",n:"이종민"},{r:"G",n:"황지성"},{r:"B",n:"김종연"},{r:"D",n:"성은비"},{r:"K",n:"임승희"}]},
+  {title:"Around the World",artist:"RHCP",runtime:"3:59",part:1,lyrics:`Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world
+Around the world, around the world.`,sessions:[{r:"V",n:"김광일"},{r:"G",n:"김강민"},{r:"B",n:"김민재"},{r:"D",n:"박희준"}]},
+  {title:"I Robbed a Bank",artist:"너드커넥션",runtime:"3:10",part:1,lyrics:`Imagine waking up in the morning from the stinks
+Of the people, old and young, man and woman all drunk
+Don't you ever point your fingers calling me a skint
+It ain't my fault, take a look around, the world is daft
+But today I'm gonna armor myself (fancy)
+Because I'm robbing a bank
+Take a look at the mirror and say that you're good
+A fucking lie, liars go to hell, wait, hell is full
+This world is the perfect place for someone like you
+And you don't have the right to tell me what I should do
+So today I'm gonna armor myself (fancy)
+Because I'm robbing a bank
+I pray to God because you fuck up the world, so I look for heaven in hell
+But for now we're all stuck in hell
+Fuck, I'm robbing a bank`,sessions:[{r:"V",n:"김광일"},{r:"G",n:"김강민"},{r:"G",n:"황지성"},{r:"B",n:"김민재"},{r:"D",n:"박희준"}]},
+  {title:"hope",artist:"넥스트",runtime:"4:34",part:1,lyrics:`지금까지 살아 온 세월들 속에선
+이렇게 힘든 때가 없었다고 말해도
+하지만 이른게 아닐까 그렇게 잘라 말하기엔
+곁에 있던 사람들은 언제나 힘들때면
+어디론가 사라지고 혼자란 걸 느끼지
+하지만 그게 세상이야 누구도 원망하지마
+그래 그렇게 절망의 끝까지 아프도록 떨어져
+이제는 더이상 잃을 게 없다고 큰 소리로 외치면
+흐릿하게 눈물너머 이제서야 잡힐 듯 다가오는 희망을 느끼지
+그 언젠가 먼 훗날에 반드시 넌 웃으며 말 할거야 지나간 일이라고
+이제는 더 이상 흘릴 눈물조차 남아있지 않을 때
+바로 지금이야 망설이지 말고 그냥 뛰어 가는거야
+흐릿하게 눈물너머 이제서야 잡힐 듯 다가오는 희망을 느끼지
+그 언젠가 먼 훗날에 반드시 넌 웃으며 말 할거야 지나간 일이라고
+흐릿하게 눈물너머 이제서야 잡힐 듯 다가오는 희망을 느끼지
+그 언젠가 먼 훗날에 반드시 넌 웃으며 말 할거야 지나간 일이라고`,sessions:[{r:"V",n:"나용균"},{r:"G",n:"이종민"},{r:"G",n:"서동민"},{r:"B",n:"신유진"},{r:"D",n:"박희준"},{r:"K",n:"안시현"}]},
+  {title:"범람 + 맨드라미",artist:"라쿠나",runtime:"9:56",part:1,lyrics:`그래 우리 초를 끄고
+저기 호숫가에 빠져 버리자
+
+달을 세는 건 의미 없어
+우린 어차피 사라질 거야
+
+사라진 달
+사라진 달
+사라진 달
+사라진 달
+사라진 달
+
+——————————————
+
+마음을 안고 뿌리에 박힌 채
+떠날 마음 없이라도 난 답답하여라
+
+밤사이 마신 소나기에
+물을 잔뜩 토하다
+진흙이 된 화단의 위로 붉은 꽃만 남았네
+
+물러터진 나의 얼굴은
+다행으로, 또 불행으로 숨은 쉴 수 있어라
+
+검은 꽃은 불안하니 잘라내어라
+겨우내 피운 마음엔 붉은 꽃만 남았네
+
+검은 꽃은 불안하니 잘라내어라
+겨우내 피운 마음엔 붉은 꽃만 남았네`,sessions:[{r:"V",n:"천희찬"},{r:"G",n:"정한준"},{r:"G",n:"천희찬"},{r:"B",n:"김민재"},{r:"D",n:"이준엽"}]},
+  {title:"잿빛과 푸름",artist:"요네즈 켄시",runtime:"5:43",part:1,lyrics:`袖丈が覚束ない夏の終わり
+소데타케가 오보츠카나이 나츠노 오와리
+소매 길이가 불안한 여름의 끝
+
+明け方の電車に揺られて思い出した
+아케가타노 덴샤니 유라레테 오모이다시타
+흔들리는 새벽 전철에서 떠올랐어
+
+懐かしいあの風景
+나츠카시이 아노 후-케이
+그리운 그 때의 풍경이
+
+たくさんの遠回りを繰り返して
+타쿠산노 토오마와리오 쿠리카에시테
+멀리 돌아가는 걸 계속 반복하는 듯한
+
+同じような街並みがただ通り過ぎた
+오나지요-나 마치나미가 타다 토오리스기타
+비슷해 보이는 거리가 그저 스쳐지나가
+
+窓に僕が写ってる
+마도니 보쿠가 우츳테루
+창문에 내가 비쳐 보여
+
+君は今もあの頃みたいにいるのだろうか
+키미와 이마모 아노 코로 미타이니 이루노다로-카
+너는 아직도 그 때처럼 지내고 있을까
+
+ひしゃげて曲がったあの自転車で走り回った
+히샤게테 마갓타 아노 지텐샤데 하시리마왓타
+찌그러지고 구부러진 그 자전거로 바쁘게 돌아다녔어
+
+馬鹿ばかしい綱渡り 膝に滲んだ血
+바카바카시이 츠나와타리 히자니 니진다 치
+바보같이 모험이나 해서 무릎에 비치는 피가
+
+今はなんだかひどく虚しい
+이마와 난다카 히도쿠 무나시이
+지금은 왠지 정말 허무해
+
+どれだけ背丈が変わろうとも
+도레다케 세타케가 카와로-토모
+키가 얼마만큼 자랐더라도
+
+変わらない何かがありますように
+카와라나이 나니카가 아리마스요-니
+변하지 않은 무언가가 있기를
+
+くだらない面影に励まされ
+쿠다라나이 오모카게니 하게마사레
+별 볼일 없는 옛날의 모습에 격려받고
+
+今も歌う今も歌う今も歌う
+이마모 우타우 이마모 우타우 이마모 우타우
+지금도 노래해
+
+忙しなく街を走るタクシーに
+세와시나쿠 마치오 하시루 타쿠시-니
+바쁘게 거리를 달리는 택시에
+
+ぼんやりと背負われままくしゃみをした
+본야리토 세오와레타 마마 쿠샤미오 시타
+멍하니 업힌 채로 재채기를 하고
+
+窓の外を眺める
+마도노 소토오 나가메루
+창 밖을 바라봤어
+
+心から震えたあの瞬間に
+코코로카라 후루에타 아노 슌칸니
+마음에서부터 떨리는 그 순간에
+
+もう一度出会えたらいいと強く思う
+모- 이치도 데아에타라 이이토 츠요쿠 오모우
+다시 한 번 만날 수 있으면 좋겠다며 생각해
+
+忘れることはないんだ
+와스레루 코토와 나인다
+잊어버린 건 없어
+
+君は今もあの頃みたいに居るのだろうか
+키미와 이마모 아노 코로 미타이니 이루노다로-카
+너는 아직도 그 때처럼 지내고 있을까
+
+靴を片方茂みに落として探し回った
+쿠츠오 카타호- 시게미니 오토시테 사가시마왓타
+신발 한 쪽을 수풀에 떨어뜨려 찾아다녔어
+
+「何があろうと僕らはきっと上手くいく」と
+「나니가 아로-토 보쿠라와 킷토 우마쿠 이쿠」토
+「무슨 일이 있든 우리는 분명 잘 해낼 수 있어」라며
+
+無邪気に笑えた 日々を憶えている
+무쟈키니 와라에타 히비오 오보에테이루
+순진하게 웃었던 날들을 기억하고 있어
+
+どれだけ無様に傷つこうとも
+도레다케 부자마니 키즈츠코-토모
+얼마만큼 꼴사납게 상처 입혔어도
+
+終わらない毎日に花束を
+오와라나이 마이니치니 하나타바오
+끝나지 않는 매일에 꽃다발을
+
+くだらない面影を追いかけて
+쿠다라나이 오모카게오 오이카케테
+별 볼일 없는 옛날의 모습을 뒤쫓아
+
+今も歌う今も歌う今も歌う
+이마모 우타우 이마모 우타우 이마모 우타우
+지금도 노래해
+
+朝日が昇る前の欠けた月を
+아사히가 노보루 마에노 카케타 츠키오
+아침 해가 뜨기 전의 이운 달을
+
+君もどこかで見ているかな
+키미모 도코카데 미테이루카나
+어디선가 너도 보고 있을까
+
+何故か訳もないのに胸が痛くて
+나제카 와케모나이노니 무네가 이타쿠테
+어째서인지 이유도 없이 가슴이 아려서
+
+滲む顔 霞む色
+니지무 카오 카스무 이로
+번지는 얼굴, 희미해지는 색
+
+今更悲しいと叫ぶには
+이마사라 카나시이토 사케부니와
+이제 와서 슬프다고 외치기에는
+
+あまりに全てが遅すぎたかな
+아마리니 스베테가 오소스기타카나
+모든 게 너무 늦어 버렸을까
+
+もう一度初めから歩けるなら
+모- 이치도 하지메카라 아루케루나라
+다시 한 번 처음부터 걸어간다면
+
+すれ違うように君に会いたい
+스레치가우요-니 키미니 아이타이
+스쳐 지나가듯 너와 만나고 싶어
+
+どれだけ背丈が変わろうとも
+도레다케 세타케가 카와로-토모
+키가 얼마만큼 자랐더라도
+
+変わらない何かがありますように
+카와라나이 나니카가 아리마스요-니
+변하지 않은 무언가가 있기를
+
+くだらない面影に励まされ
+쿠다라나이 오모카게니 하게마사레
+별 볼일 없는 옛날의 모습에 격려받고
+
+今も歌う今も歌う今も歌う
+이마모 우타우 이마모 우타우 이마모 우타우
+지금도 노래해
+
+朝日が昇る前の欠けた月を
+아사히가 노보루 마에노 카케타 츠키오
+아침 해가 뜨기 전의 이운 달을
+
+君もどこかで見ているかな
+키미모 도코카데 미테이루카나
+어디선가 너도 보고 있을까
+
+何も無いと笑える朝日がきて
+나니모 나이토 와라에루 아사히가 키테
+아무것도 아니라며 웃는 아침이 와서
+
+始まりは青い色
+하지마리와 아오이 이로
+시작은 푸른 색이야`,sessions:[{r:"V",n:"허은석"},{r:"V",n:"신서원"},{r:"G",n:"허기철"},{r:"G",n:"최하늘"},{r:"B",n:"서희원"},{r:"D",n:"최명준"},{r:"K",n:"임승희"}]},
+  {title:"파리의왕 + 멸종",artist:"쏜애플",runtime:"10:09",part:1,lyrics:`아침이 오지 않길 바래
+어쩔 수 없이 뱉어져
+오늘도 돋아나지 않는
+날개를 떨고 있네
+
+천천히 상해 가는
+고기를 씹어 삼키다
+문득 생각을 했어
+내가 뭘 잘못하고 있나
+
+그토록 오랜 시간
+땅을 기어도
+나만 할 수 있는 일이
+있을 거라 믿었나
+
+원했던 모든 것은
+내 것이었을까
+어쩌면 그들이 내게
+바랬던 건 아닐까
+
+남김없이 먹어 치우자
+망설이는 이 마음을
+어차피 끝은 정해졌고
+오늘은 다시 오지 않아
+
+절반쯤은 남았을 테지
+비가 내릴 때까지는
+오늘도 굳어져만 가는
+손을 빌어보았네
+
+언젠가 들끓었었던
+나의 작은 왕국은
+아무도 찾아오지 않는
+섬이 되어버렸네
+
+그토록 오랜 시간
+입을 굳게 닫고
+주저앉아 이리저리
+눈을 굴려 보았네
+
+그저 던져졌을
+뿐인 이 목숨을
+어디에 걸어야 할지
+내게 가르쳐 줘
+
+남김없이 먹어 치우자
+망설이는 이 마음을
+어차피 끝은 정해졌고
+오늘은 다시 오지 않아
+
+잠들지 않는
+어지러운 불빛들과
+취한 사람들
+썩은 냄새가 나는 곳으로
+
+모든 것은 변하지
+않는 것이 없으니
+나의 무리 저기
+저놈들을 덮쳐라
+
+내일은 없을 거야
+오늘도 없을 거야
+우리는 그저 밖으로 나가야 해
+
+——————————————
+
+우리 머리 위로 운석이 떨어져
+세상은 이미 불타버리고 있는데도
+가까워져 오네 '어떻게든 되겠지'
+사람들은 모른 척 고기만 뜯고 있네
+만약 우리 마지막으로 남으면 어쩌나
+그땐 너의 눈을 볼거야 (우우우우우우)
+만약 우리 마지막으로 할 일이 없다면
+그땐 둘이서 춤을 출거야 (우우우우우우)
+몇 번쯤 등 뒤를 찔렸던 기억이
+마지막이라면 난 조금 슬플 것 같아
+평소엔 싫어도 오늘은 괜찮아
+머리카락을 쓰다듬고 속삭여 줄래?
+만약 우리 마지막으로 남으면 어쩌나
+그땐 너의 눈을 볼거야 (우우우우우우)
+만약 우리 마지막으로 할 일이 없다면
+그땐 둘이서 춤을 출거야 (우우우우우우)
+아, 우리들은 누군가의 추억이 되어
+영원히 살고 싶다는 꿈을 꾸어보았지
+아, 우리들은 어딘가의 별들이 되어
+영원히 외롭지 않을 것을 다짐했었지
+우린 아무것도 될 수 없었네
+만일 혼자 마지막으로 남으면 어쩌나
+그땐 너를 떠올릴 거야 (우우우우우우)
+만일 혼자 마지막으로 할 일이 없다면
+그때 나는 노래가 될 거야 (우우우우우우)
+랄라아아아아`,sessions:[{r:"V",n:"곽기열"},{r:"G",n:"박상범"},{r:"G",n:"김혜원"},{r:"B",n:"박상혁"},{r:"D",n:"박희준"}]},
+  {title:"Once",artist:"유다빈밴드",runtime:"3:35",part:1,lyrics:`발끝을 모아 소중히 내려놓아 두네
+남겨진다는 건 왜 외로워야만 할까
+벼랑에 서도 이제는 숨 막히지 않아
+난 너와 다른 바람을 느껴도 함께 있는 거야
+이대로 아
+아
+난 서두르고 싶진 않아
+너와
+아
+난 이것만으로 충분해
+단 한 번에 널 사랑할 수 있었어
+한순간들도 빠짐없이 사랑하고 있어
+단 한 번만 더 다정히 날 기억해 줄래
+이렇게 포개어 모은 손에 너를 불러보네
+버릴 수 없는 후회와 밀려오는 나날
+멀어진다는 건 왜 익숙할 수 없을까
+눈물을 닦아내고서 내일에 외치네
+우리는 언제나 그랬듯이 함께 있을 거야
+이대로 아
+아
+난 서두르고 싶진 않아
+너와
+아
+난 이것만으로 충분해
+단 한 번에 널 사랑할 수 있었어
+한순간들도 빠짐없이 사랑하고 있어
+단 한 번만 더 다정히 날 기억해 줄래
+마지막으로
+포개어 모은 손에 너를 불러보네`,sessions:[{r:"V",n:"신유진"},{r:"G",n:"천희찬"},{r:"G",n:"최새미"},{r:"B",n:"이상우"},{r:"D",n:"최명준"},{r:"K",n:"안시현"}]},
+  {title:"사랑하긴했었나요 스쳐가는 인연이었나요",artist:"잔나비",runtime:"3:22",part:1,lyrics:`사랑하긴 했었나요
+스쳐가는 인연이었나요 짧지 않은
+우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+누가 내 가슴에다 불을 질렀나
+누가 내 심장에다 못을 박았나
+그대의 눈빛은 날 얼어붙게 해
+그대여 다시 내게 마음을 주오
+ooh ooh baby I need you
+사랑하긴 했었나요
+스쳐가는 인연이었나요 짧지 않은
+우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+love you love you love again
+love again with you
+짧지 않은 우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+ooh ooh baby I need you
+당신은 도대체가 누구 시길레
+당신께 내가 무슨 죄를 졌길레
+쉽사리 내 맘을 준 죄밖엔 없는데
+내 님아 다시 내게 믿음을 주오
+ooh ooh baby I need you
+사랑하긴 했었나요
+스쳐가는 인연이었나요 짧지 않은
+우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+love you love you love again
+love again with you
+짧지 않은 우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+ooh ooh baby I need you
+맘 같아선 널 내 방에 가두고
+널 내 품에 안고서 baby I love you
+내가 어쩌다 이 지경에
+이런 몹쓸 생각까지 하는지
+찬물마시고 정신 차리자
+어차피 넌 떠났으니까
+사랑하긴 했었나요
+스쳐가는 인연이었나요 짧지 않은
+우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+love you love you love again
+love again with you
+짧지 않은 우리 함께했던 시간들이
+자꾸 내 마음을 가둬두네
+love you love you love again
+love again with you
+love you love you love again
+love again with you`,sessions:[{r:"V",n:"박효준"},{r:"G",n:"허기철"},{r:"G",n:"박주현"},{r:"B",n:"이현승"},{r:"D",n:"전재혁"},{r:"K",n:"김서율"}]},
+  {title:"Enter Sandman",artist:"Metallica",runtime:"5:32",part:1,lyrics:`Say your prayers, little one, don't forget, my son
+To include everyone
+Tuck you in, warm within, keep you free from sin
+'Til the Sandman, he comes
+Sleep with one eye open
+Gripping your pillow tight
+Exit light
+Enter night
+Take my hand
+We're off to never-never land
+Something's wrong, shut the light, heavy thoughts tonight
+And they aren't of Snow White
+Dreams of war, dreams of liars, dreams of dragon's fire
+And of things that will bite, yeah
+Sleep with one eye open
+Gripping your pillow tight
+Exit light
+Enter night
+Take my hand
+We're off to never-never land
+Now I lay me down to sleep
+I pray the Lord my soul to keep
+If I die before I wake
+Pray the Lord my soul to take
+Hush, little baby, don't say a word
+And never mind that noise you heard
+It's just the beasts under your bed
+In your closet, in your head
+Exit light
+Enter night
+Take my hand
+We're off to never-never land`,sessions:[{r:"V",n:"나용균"},{r:"G",n:"김강민"},{r:"G",n:"김민재"},{r:"B",n:"김상우"},{r:"D",n:"이준엽"}]},
+  // — 2부 —
+  {title:"Eres Tu",artist:"실리카겔",runtime:"3:05",part:2,lyrics:`(The way the sun made my heart flutter)
+Far beyond sun to fall, ooh—ooh
+Eres Tu
+I believe I can live, ooh—ooh
+Oh dear, oh dear
+You really give up on me
+Struggling, struggling
+'Til come to the end
+Eres Tu
+What a moment I want, ooh—ooh
+Eres Tu
+Popping with animals, ooh—ooh
+Oh dear, oh dear
+You really give up on me
+Struggling, struggling
+'Til come to the end
+Eres Tu
+What a moment I want, ooh—ooh
+Eres Tu
+Popping with animals, ooh—ooh
+Oh yeah`,sessions:[{r:"V",n:"박주현"},{r:"G",n:"서동민"},{r:"B",n:"박연재"},{r:"D",n:"전재혁"},{r:"K",n:"박주현"}]},
+  {title:"Realize",artist:"실리카겔",runtime:"4:25",part:2,lyrics:`지금 널 잊어줄게
+혼자 무섭지만 이런 것쯤 견뎌볼게
+나지막이 걸을 때
+들킬 듯 말 듯 지켜보고 선 사람들
+웃음을 참게 돼, 눈물이 멎게 돼
+부끄러운 모습들만 이렇게이렇게
+Please, release
+다시 돌아갈 순 없을 거라고 난 생각해
+So, please, realize
+이제 더는 앞서갈 필요도 없지
+눈물을 참게 돼, 기억을 잃게 돼
+부끄러운 모습들만 이렇게이렇게
+지금 널 잊어줄게
+혼자 무섭지만 이런 것쯤 견뎌볼게
+나지막이 걸을 때
+들킬 듯 말 듯 지켜보고 선 사람들
+고백을 하게 돼, 리듬을 잃게 돼
+부끄러운 모습들만 이렇게이렇게
+Please, release
+다시 돌아갈 순 없을 거라고 난 생각해
+So, please, realize
+이제 더는 앞서갈 필요도 없지`,sessions:[{r:"V",n:"박주현"},{r:"G",n:"이종민"},{r:"G",n:"박주현"},{r:"B",n:"박연재"},{r:"D",n:"김종연"},{r:"K",n:"박주현"}]},
+  {title:"얼음요새",artist:"디어 클라우드",runtime:"4:32",part:2,lyrics:`얼음요새를 향해 걸었지
+얼어버린 두 귀를 감싸며 흐릿해진 길을 더듬어
+따뜻한 널 안기 위해서 그렇게 겨울을 걸었지
+겨울 가운데 니가 있었고 용길내어 네게 다가갔어
+너는 아름답고 잔인했지 영원한 사랑은 내게 없을거라며
+차갑게 날 밀어냈어
+
+눈부시도록 아름다워 안되는 줄 알면서도
+작은 기적이라도 내게 찾아와 줄 순 없는지
+온갖 차가운 말로 내 맘을 얼어붙게 해
+부디 나약한 내손을 잡아줘
+
+너는 아무리 아니라해도
+나는 여전히 널 보고있어
+얼음같은 너의 영혼은 멈추지 않는
+이 추위속 겨울과 꼭 닮아있구나`,sessions:[{r:"V",n:"이효주"},{r:"G",n:"천희찬"},{r:"G",n:"정세현"},{r:"B",n:"조영두"},{r:"D",n:"김종연"},{r:"K",n:"이용성"}]},
+  {title:"휴먼 매커니즘",artist:"윤마치",runtime:"3:43",part:2,lyrics:`무슨 이유로 태어나
+어떤 답을 찾고 있나 찾고 있나
+
+지구를 가졌더라도
+뭍을 이해하긴 어려워
+난 왜 이리도 작은지
+
+사실은 이해가 잘 안 돼요
+못난 이곳의 넌 그저 아름다워
+우습게도
+
+Because we're always busy loving each other
+all night long
+Because we're always busy hating each other
+Ooh why we Ooh
+
+그저 손끝에 닿아오는
+꽃잎 하나를 원할 뿐야
+
+별 거 아니라 말해줄래요
+We wanna sing we wanna dance
+till the morning comes
+솔직해져 볼 타이밍
+
+Because we're always busy loving each other
+all night long
+Because we're always busy hating each other
+Ooh why we Ooh`,sessions:[{r:"V",n:"이효주"},{r:"G",n:"천희찬"},{r:"G",n:"정세현"},{r:"B",n:"김상우"},{r:"D",n:"전재혁"}]},
+  {title:"먼지가 되어",artist:"로이킴",runtime:"3:21",part:2,lyrics:`바하의 선율에 젖은 날에는
+잊었던 기억들이 피어 나네요
+바람에 날려간 나의 노래도
+휘파람 소리로 돌아오네요
+내 조그만 공간속에 추억만 쌓이고
+까닭모를 눈물만이 아른거리네
+작은가슴을 모두모두어 시를 써봐도 모자란 당신
+먼지가 되어 날아가야지
+바람에 날려 당신곁으로
+바하의 선율에 젖은 날에는
+잊었던 기억들이 피어 나네요
+바람에 날려간 나의 노래도
+휘파람 소리로 돌아오네요
+내 조그만 공간속에 추억만 쌓이고
+까닭모를 눈물만이 아른거리네
+작은가슴을 모두모두어 시를 써봐도 모자란 당신
+먼지가 되어 날아가야지
+바람에 날려 당신곁으로`,sessions:[{r:"V",n:"전주호"},{r:"V",n:"김지훈"},{r:"G",n:"천희찬"},{r:"G",n:"전주호"},{r:"B",n:"이상우"},{r:"D",n:"박희준"},{r:"K",n:"김나혜"}]},
+  {title:"밤과 마음",artist:"O.O.O",runtime:"4:08",part:2,lyrics:`아무도 없어
+우리 둘 뿐
+재미난 밤을 보내자
+
+기회는 없어
+단 한 번 뿐
+뜨거운 맘을 나누자
+
+그 언젠가 슬픈 날이 온다면
+우리 이 밤 떠올려 겨우 웃음 질 수 있게
+또 언젠가 힘든 날이 지나면
+우리 이 맘 떠올려 서로를 기억 할 수 있게
+
+믿을 수 없겠지만
+나는 알아
+이 밤 지난 뒤 우리를
+
+보이지 않겠지만
+나를 믿어
+이 맘 변하진 말기를
+
+그 언젠가 슬픈 날이 온다면
+우리 이 밤 떠올려 겨우 웃음 질 수 있게
+또 언젠가 힘든 날이 지나면
+우리 이 맘 떠올려 서로를 기억 할 수 있게
+
+그 언젠가 슬픈 날이 온다면
+우리 이 밤 떠올려 겨우 웃음 질 수 있게
+또 언젠가 힘든 날이 지나면
+우리 이 맘 떠올려 서로를 기억 할 수 있게`,sessions:[{r:"V",n:"이성진"},{r:"G",n:"천희찬"},{r:"G",n:"손여랑"},{r:"B",n:"박상혁"},{r:"D",n:"김종연"}]},
+  {title:"세상 소음",artist:"리도어",runtime:"6:12",part:2,lyrics:`멈출 수 없는 욕심은
+끝도 없이 부풀려져
+하나둘씩 불어넣다 보면
+모든 것이 터져버려
+뭐가 그렇게 두려웠나요
+잃을 것이 많았나 보네요
+이 세상 사람의 흉터들은
+너무나도 다양해요
+난 그저 그렇게 흘러갔음 해요
+많은 것도 바라지 않을 거예요
+세상의 소음들을 가득 모아봐요
+아름다운 소리도 꽤나 있을걸요
+엎질러진 물처럼
+주워 담을 순 없어요
+투명하게 맺힌 물방울이
+나를 보며 비웃네요
+난 그저 그렇게 살아갔음 해요
+많은 것도 바라지 않을 거예요
+세상의 소음들을 가득 모아봐요
+아름다운 소리도 꽤나 있을걸요
+보잘것없는 나를 좋아하지 마요
+모든 것이 다 거짓인걸요
+왜 세 번을 빙그르 돌았냐고 물으면
+아무 대답도 못 할 거예요
+이 세상이 분명 싫은데 난 살고 있어요
+선택이란 순간 속은 항상 괴로웠었죠
+어지럽게 살아간다는 건 쉽지 않네요
+눈물 대신 피를 흘리는 게 맘이 편했죠
+몸은 아프다고 소리치는데 난 몰라요
+밤이 되면 두 손 모아 기도를 시작했죠
+아침에는 항상 악몽 속에 잠들어있죠
+몸부림을 쳐도 나는 벗어날 순 없어요
+언제부턴가 밤하늘엔 별이 죽어있죠
+빛도 이젠 내 눈에는 닿을 수 없나 봐요
+마음을 전달하는 게 난 쉽지가 않아서
+그냥 삼켰던 말들만 수천 가지가 넘죠
+이상하게 토를 하고 나면 후련했어요
+몇 번이고 하다 보니 살이 많이 빠졌죠
+당신 눈에 비친 내 모습은 처량했어요
+그것을 숨기는 것도 모두 알고 있었죠`,sessions:[{r:"V",n:"이성진"},{r:"G",n:"천희찬"},{r:"G",n:"손여랑"},{r:"B",n:"박상혁"},{r:"D",n:"김종연"}]},
+  {title:"사랑의 미학",artist:"리도어",runtime:"6:00",part:2,lyrics:`미리 알았더라면
+조금 덜 아팠을까
+내 하루를 버텨 줄 일기장에는
+또 무엇을 담을까
+부풀린 사랑에 속아요
+뒷걸음치는 내 모습 알아요
+내가 나를 괴롭혔네요
+어둠이 떨어져도 난 몰랐죠
+풍선에 매달린 듯
+해가 떠오른다면
+옅어진 우리를 채울 거예요
+꽃잎은 졌다 해도
+부풀린 사랑에 속아요
+뒷걸음치는 내 모습 알아요
+내가 나를 괴롭혔네요
+어둠이 떨어져도 난 몰랐죠
+떠내려간 마음이 예정 없이 찾아와요
+사라진 흔적만 가득한데
+부풀린 사랑에 속아요
+뒷걸음치는 내 모습 알아요
+내가 나를 괴롭혔네요
+그늘이 떨어져도 난 몰랐죠
+난 세 번을 빙글 돌아요
+어지러운 세상은 익숙해요
+사랑이란 말 잘 몰라요
+후회를 삼켜봐야 뭐겠어요`,sessions:[{r:"V",n:"전주호"},{r:"G",n:"이종민"},{r:"G",n:"전주호"},{r:"B",n:"박연재"},{r:"D",n:"전재혁"},{r:"K",n:"박성해"}]},
+  {title:"등대",artist:"하현상",runtime:"4:25",part:2,lyrics:`아무리 울어도 울어지지 않는 날에
+조용히 파도가 말을 걸어오는 길에
+언제까지 머물 거냔 누군가의 말은
+금방 돌아가겠다고 대답해보지만
+나만 또 제자리에 서성이며
+남아 있는데
+어느 새벽달이 지나가네
+난 오늘도 전하지 못한 말들이 있나
+파도에 소리쳐봐도
+들리지 않으니
+그렇게 억지라도 웃어 보이는 건
+내일이 있어서야
+발걸음엔 그림자가 잔뜩 배어 있고
+처음이 주는 떨림은 이젠 익숙해서
+그냥 아무 대답도 못 한 채로
+남아 있는데
+어느 새벽달이 지나가네
+난 오늘도 전하지 못한 말들이 있나
+파도에 소리쳐봐도
+들리지 않으니
+그렇게 억지라도 웃어 보이는 건
+내일이 있어서야
+나를 좀 더 돌봐줘야겠어
+외로움도 저 바다에 날려버리겠어
+아무리 도망쳐봐도 아침은 올 테니
+그렇게 너를 보며 웃어 보이는 건
+등대가 빛나서야`,sessions:[{r:"V",n:"허은석"},{r:"G",n:"허기철"},{r:"G",n:"박찬휘"},{r:"B",n:"서희원"},{r:"D",n:"전재혁"},{r:"K",n:"조환희"}]},
+  {title:"강아지",artist:"검정치마",runtime:"3:28",part:2,lyrics:`시간은 스물아홉에서 정지할 거야 라고 친구들이 그랬어
+오 나도 알고 있지만 내가 열아홉 살 때도 난 스무 살이 되고 싶진 않았어
+모두 다 무언가에 떠밀려 어른인 척 하기에 바쁜데
+나는 개 나이로 세 살 반이야 모르고 싶은 것이 더 많아
+If your lights are blinking and you are running low
+Come on, get filled up so you can drive away
+With my love, with my love
+우리가 알던 여자애는 돈만 쥐어주면 태워주는 차가 됐고
+나는 언제부터인가 개가 되려나 봐 손을 댈 수 없게 자꾸 뜨거워
+반갑다고 흔들어 대는 것이 내 꼬리가 아닌 거 같아
+사랑은 아래부터 시작해 척추를 타고 올라온 거야
+If your lights are blinking and you are running low
+Come on, get filled up so you can drive away
+With my love, with my love
+짖어대는 소리에 놀라서 도망가지 마
+무서워서 그런 거야 나는 아직 아무것도 모르니까
+If your lights are blinking and you are running low
+Come on, get filled up so you can drive away
+With my love, with my love`,sessions:[{r:"V",n:"김진유"},{r:"G",n:"최명준"},{r:"G",n:"김진유"},{r:"B",n:"남규령"},{r:"D",n:"서현우"},{r:"K",n:"홍재석"}]},
+  {title:"Last Day",artist:"터치드",runtime:"5:37",part:2,lyrics:`몰아치는 비바람의 샴페인
+불꽃으로 화산을 터트릴게
+오늘은 우리의 마지막 날이야
+
+머리 위 두 손을 올려라 다 함께
+마지막을 향하여 위대한 건배
+Last day (oh-)
+Last day Last day
+
+쏜살같은 세상 그 끝은 항상
+예고도 없이 도망칠 수도 없지
+
+어떻게 해야 할까
+그럼 이제 너와 나
+하늘이 무너지고 있잖아
+
+아 마지막 빛이 다가올 때
+우리는 축제를 열 거야
+
+몰아치는 비바람의 샴페인
+불꽃으로 화산을 터트릴게
+오늘은 우리의 마지막 날이야
+
+머리 위 두 손을 올려라 다 함께
+마지막을 향하여 위대한 건배
+Last day (oh-)
+Last day Last day
+
+죽은 숨을 고르니 그제서야 보이는
+뜨거운 태양에 녹아내리는 사람들
+
+멀어버린 눈을 떠 검은 credit 위에서
+남겨지는 건 너와 나의 이름
+
+아 폭죽이 터지고 있어
+
+몰아치는 비바람의 샴페인
+불꽃으로 화산을 터트릴게
+오늘은 우리의 마지막 날이야
+
+머리 위 두 손을 올려라 다 함께
+마지막을 향하여 위대한 건배
+Last day (oh-)
+Last day Last day
+
+서로를 바라보고
+손을 잡고 춤을 춰
+
+오지 않을 아침과
+성대한 밤이야
+
+모든 것이 전부 사라진대도
+난 그냥 너를 안을래`,sessions:[{r:"V",n:"신유진"},{r:"G",n:"이종민"},{r:"G",n:"손여랑"},{r:"B",n:"박상혁"},{r:"D",n:"이준엽"},{r:"K",n:"안시현"}]},
+];
+
+function searchURL(platform, title, artist) {
+  const q = encodeURIComponent(title + ' ' + artist);
+  if (platform === 'youtube') return 'https://www.youtube.com/results?search_query=' + q;
+  if (platform === 'spotify') return 'https://open.spotify.com/search/' + q;
+  if (platform === 'apple')   return 'https://music.apple.com/search?term=' + q;
+}
+
+function buildSetlist() {
+  let html = '';
+  let currentPart = 0;
+  let partSongNum = 0;
+
+  songs.forEach((s, i) => {
+    if (s.part !== currentPart) {
+      currentPart = s.part;
+      const count = songs.filter(x => x.part === currentPart).length;
+      html += `<div class="part-divider">
+        <span class="part-label">[ ${currentPart}부 ]</span>
+        <span class="part-line"></span>
+        <span class="part-count">${count} SONGS</span>
+      </div>`;
+      partSongNum = 0;
+    }
+    partSongNum++;
+
+    const n = String(partSongNum).padStart(2, '0');
+    const sess = s.sessions.map(p =>
+      `<div class="sess-row"><span class="sess-role">${p.r}</span><span class="sess-name">${p.n}</span></div>`
+    ).join('');
+
+    const links = `<div class="music-links">
+      <a class="music-btn youtube" href="${searchURL('youtube', s.title, s.artist)}" target="_blank">▶ YOUTUBE</a>
+      <a class="music-btn spotify" href="${searchURL('spotify', s.title, s.artist)}" target="_blank">◉ SPOTIFY</a>
+      <a class="music-btn apple"   href="${searchURL('apple',   s.title, s.artist)}" target="_blank">♫ APPLE</a>
+    </div>`;
+
+    const lyricClass = s.lyrics ? 'has-lyrics' : '';
+    const lyricBtn = `<button class="lyric-btn ${lyricClass}" onclick="openLyrics(event,${i})">가사</button>`;
+
+    html += `<div class="song-item" id="si${i}">
+      <div class="song-header" onclick="toggle(${i})">
+        <div class="song-num">${n}</div>
+        <div class="song-main">
+          <div class="song-title-row">
+            <div class="song-title">${s.title}</div>
+            ${lyricBtn}
+          </div>
+          <div class="song-meta">
+            <span class="song-artist">${s.artist}</span>
+            <span class="song-runtime">${s.runtime}</span>
+          </div>
+        </div>
+        <div class="song-arrow">▾</div>
+      </div>
+      <div class="song-detail">
+        <div class="detail-inner">
+          <p class="detail-label">MEMBERS</p>
+          <div class="session-list">${sess}</div>
+          ${links}
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('songsList').innerHTML = html;
+}
+
+function openLyrics(e, i) {
+  e.stopPropagation();
+  const s = songs[i];
+  document.getElementById('lyricsTitleEl').textContent = s.title;
+  document.getElementById('lyricsArtistEl').textContent = s.artist;
+  const textEl = document.getElementById('lyricsTextEl');
+  if (s.lyrics) {
+    textEl.className = 'lyrics-text';
+    textEl.textContent = s.lyrics;
+  } else {
+    textEl.className = 'lyrics-empty';
+    textEl.textContent = '// 가사 준비 중';
+  }
+  document.getElementById('lyricsOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLyrics(e) {
+  if (e && e.target !== document.getElementById('lyricsOverlay')) return;
+  document.getElementById('lyricsOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function toggle(i) { document.getElementById('si' + i).classList.toggle('open'); }
+
+function observe() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 30);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.song-item:not(.visible)').forEach(el => io.observe(el));
+}
+
+buildSetlist();
+observe();
+</script>
+</body>
+</html>
